@@ -1,0 +1,12 @@
+{
+  "language": "C17, Objective-C",
+  "project_shape": "desktop",
+  "source_extensions": [
+    ".c",
+    ".h",
+    ".m"
+  ],
+  "build_command": "make",
+  "run_command": "make",
+  "testing": "deferred"
+}
