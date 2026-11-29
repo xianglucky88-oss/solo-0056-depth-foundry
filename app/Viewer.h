@@ -8,11 +8,19 @@
     float yaw, pitch, radius;
     Mode mode;
     uint16_t selection;
+    ClipPlane plane;
+    float plane_yaw, plane_pitch;
+    bool picked_cap;
 }
 @property (weak) NSTextField *status;
 - (void)refresh;
 - (void)changeMode:(NSSegmentedControl *)sender;
 - (void)resetCamera:(id)sender;
+- (void)toggleSection:(NSButton *)sender;
+- (void)flipSection:(id)sender;
+- (void)movePlane:(NSSlider *)sender;
+- (void)tiltPlane:(NSSlider *)sender;
+- (void)turnPlane:(NSSlider *)sender;
 @end
 
 @interface Viewer (Files)
