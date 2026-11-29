@@ -5,7 +5,8 @@
 @public
     Scene scene;
     Frame frame;
-    float yaw, pitch, radius;
+    Camera camera;
+    Checkpoint checkpoint;
     Mode mode;
     uint16_t selection;
 }
@@ -13,12 +14,14 @@
 - (void)refresh;
 - (void)changeMode:(NSSegmentedControl *)sender;
 - (void)resetCamera:(id)sender;
+- (void)findCheckpoint:(id)sender;
 @end
 
 @interface Viewer (Files)
 - (void)exportImage:(id)sender;
 - (void)exportRaw:(id)sender;
 - (void)openMesh:(id)sender;
+- (void)openRevision:(id)sender;
 @end
 NSImage *FrameImage(const Frame *frame);
 void Alert(NSWindow *window, NSString *message);
