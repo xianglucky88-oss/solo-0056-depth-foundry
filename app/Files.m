@@ -4,10 +4,14 @@
 @implementation Viewer (Files)
 - (void)exportImage:(id)sender {
     (void)sender;
+    /* The export matches the visible result: an RGBA plate (empty pixels
+       transparent) in solo view, otherwise the composited frame. */
+    BOOL plateOnly=self->solo && self->hasPlate;
     NSSavePanel *panel=[NSSavePanel savePanel];
-    panel.nameFieldStringValue=@"depth-foundry.png";
+    panel.nameFieldStringValue=plateOnly ? @"reference-plate.png" : @"depth-foundry.png";
     panel.allowedContentTypes=@[UTTypePNG];
-    NSBitmapImageRep *bitmap=(NSBitmapImageRep *)FrameImage(&frame).representations.firstObject;
+    NSImage *image=plateOnly ? SoloImage(&soloFrame) : FrameImage(&frame);
+    NSBitmapImageRep *bitmap=(NSBitmapImageRep *)image.representations.firstObject;
     NSData *data=[bitmap representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
     [panel beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse response) {
         if (response==NSModalResponseOK && ![data writeToURL:panel.URL options:NSDataWritingAtomic error:NULL]) Alert(self.window,@"Could not save the image.");
