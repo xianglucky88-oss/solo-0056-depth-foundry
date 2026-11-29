@@ -4,6 +4,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+struct RenderCancel;
+typedef struct RenderCancel RenderCancel;
+bool render_cancelled(const RenderCancel *cancel);
+
 typedef struct { float x,y,z; } Vec;
 typedef struct { uint8_t r,g,b; } Color;
 typedef struct { Vec v[3]; } Triangle;
@@ -36,10 +40,13 @@ Color encode_depth(float depth);
 bool frame_init(Frame *frame,int width,int height);
 void frame_clear(Frame *frame);
 void frame_destroy(Frame *frame);
+void frame_free(Frame *frame);
 void write_pixel(Frame *frame,size_t index,float inv,Color color,uint16_t id);
 uint16_t pick_owner(const Frame *frame,int x,int y);
 void highlight(Frame *frame,uint16_t selected);
 void render(Frame *frame,const Scene *scene,Camera camera,Mode mode,uint16_t selected);
+/* 可协作取消的渲染：每个三角面之前查询一次，取消后帧内容不完整，必须丢弃。 */
+void render_cancellable(Frame *frame,const Scene *scene,Camera camera,Mode mode,uint16_t selected,const RenderCancel *cancel);
 void frame_grayscale(Frame *frame);
 bool write_ppm(const Frame *frame,const char *path);
 bool mesh_push(Mesh *mesh, Triangle triangle);

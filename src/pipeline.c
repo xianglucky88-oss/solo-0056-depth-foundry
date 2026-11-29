@@ -1,7 +1,14 @@
 #include "foundry.h"
+#include "render_cancel.h"
 
-static void draw_object(Frame *frame,const Object *object,Camera camera,Mode mode,uint16_t id) {
+bool render_cancelled(const struct RenderCancel *cancel) {
+    if (!cancel) return false;
+    return atomic_load_explicit(&cancel->active, memory_order_acquire)
+        != atomic_load_explicit(&cancel->generation, memory_order_acquire);
+}
+static void draw_object(Frame *frame,const Object *object,Camera camera,Mode mode,uint16_t id,const struct RenderCancel *cancel) {
     for (size_t i=0;i<object->mesh.count;i++) {
+        if (render_cancelled(cancel)) return;
         Triangle world=object_face(object,object->mesh.faces[i]);
         Vec normal=face_normal(world);
         if (dot(normal,subtract(camera.eye,world.v[0]))<=0) continue;
@@ -19,9 +26,17 @@ static void draw_object(Frame *frame,const Object *object,Camera camera,Mode mod
     }
 }
 
-void render(Frame *frame,const Scene *scene,Camera camera,Mode mode,uint16_t selected) {
+void render_cancellable(Frame *frame,const Scene *scene,Camera camera,Mode mode,uint16_t selected,const struct RenderCancel *cancel) {
     frame_clear(frame);
-    for (size_t i=0;i<scene->count;i++) draw_object(frame,&scene->objects[i],camera,mode,(uint16_t)(i+1));
+    for (size_t i=0;i<scene->count;i++) {
+        if (render_cancelled(cancel)) return;
+        draw_object(frame,&scene->objects[i],camera,mode,(uint16_t)(i+1),cancel);
+    }
+    if (render_cancelled(cancel)) return;
     if (mode==DEPTH) frame_grayscale(frame);
     highlight(frame,selected);
+}
+
+void render(Frame *frame,const Scene *scene,Camera camera,Mode mode,uint16_t selected) {
+    render_cancellable(frame,scene,camera,mode,selected,NULL);
 }

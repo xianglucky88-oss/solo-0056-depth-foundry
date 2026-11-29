@@ -14,3 +14,9 @@ void frame_destroy(Frame *frame) {
     free(frame->rgb); free(frame->depth); free(frame->owner);
     *frame=(Frame){0};
 }
+
+void frame_free(Frame *frame) {
+    if (!frame) return;
+    frame_destroy(frame);
+    free(frame);
+}

@@ -20,6 +20,6 @@ NSWindow *BuildWindow(void) {
     status.frame=NSMakeRect(12,9,730,20);
     [window.contentView addSubview:status];
     view.status=status;
-    [view refresh];
+    /* 首帧由 viewDrawableChanged 在绘图区确定后请求，避免用错尺寸。 */
     return window;
 }
