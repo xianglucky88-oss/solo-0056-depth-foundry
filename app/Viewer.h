@@ -19,6 +19,7 @@
 - (void)exportImage:(id)sender;
 - (void)exportRaw:(id)sender;
 - (void)openMesh:(id)sender;
+- (void)startTurntable:(id)sender;
 @end
 NSImage *FrameImage(const Frame *frame);
 void Alert(NSWindow *window, NSString *message);

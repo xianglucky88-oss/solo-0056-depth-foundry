@@ -25,3 +25,11 @@ void render(Frame *frame,const Scene *scene,Camera camera,Mode mode,uint16_t sel
     if (mode==DEPTH) frame_grayscale(frame);
     highlight(frame,selected);
 }
+
+/* Proof frames contain only the chosen part, keep its scene transform, and
+   never carry a selection outline. */
+void render_turntable(Frame *frame,const Object *object,Camera camera,Mode mode) {
+    frame_clear(frame);
+    draw_object(frame,object,camera,mode,1);
+    if (mode==DEPTH) frame_grayscale(frame);
+}
