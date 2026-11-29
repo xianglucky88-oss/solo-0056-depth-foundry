@@ -10,7 +10,7 @@ all: build/DepthFoundry.app/Contents/MacOS/DepthFoundry
 build/DepthFoundry.app/Contents/MacOS/DepthFoundry: $(CORE) $(HEADERS) $(APP) app/Info.plist
 	mkdir -p $(@D)
 	cp app/Info.plist build/DepthFoundry.app/Contents/Info.plist
-	$(CC) $(CFLAGS) -fobjc-arc $(CORE) $(APP) -framework Cocoa -framework UniformTypeIdentifiers -o $@
+	$(CC) $(CFLAGS) -fobjc-arc $(CORE) $(APP) -framework Cocoa -framework UniformTypeIdentifiers -lz -o $@
 
 clean:
 	rm -rf build

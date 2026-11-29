@@ -8,7 +8,8 @@ Color encode_depth(float inv) {
 }
 
 void frame_grayscale(Frame *frame) {
-    for (size_t i=0;i<(size_t)frame->width*frame->height;i++) {
+    size_t count=(size_t)frame->tile_width*frame->tile_height;
+    for (size_t i=0;i<count;i++) {
         if (frame->owner[i]==0) continue;
         Color gray=encode_depth(frame->depth[i]);
         frame->rgb[3*i]=gray.r;

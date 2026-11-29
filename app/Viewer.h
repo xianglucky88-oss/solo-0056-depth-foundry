@@ -13,6 +13,7 @@
 - (void)refresh;
 - (void)changeMode:(NSSegmentedControl *)sender;
 - (void)resetCamera:(id)sender;
+- (Camera)currentCamera;
 @end
 
 @interface Viewer (Files)

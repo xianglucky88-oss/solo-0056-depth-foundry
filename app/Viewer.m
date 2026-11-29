@@ -27,4 +27,7 @@
     yaw=.37f; pitch=.33f; radius=5.8f; selection=0;
     [self refresh];
 }
+- (Camera)currentCamera {
+    return orbit(yaw,pitch,radius,1.6f);
+}
 @end
