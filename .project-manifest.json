@@ -4,35 +4,66 @@
     {
       "id": "core",
       "path": "src",
-      "responsibility": "OBJ 和场景、相机、裁剪、三角覆盖、深度、拾取及裸图像导出"
+      "responsibility": "变换树与保形改挂、局部轴编辑、凸包扫掠碰撞、试装、光线点选、相机、栅格化与裸图像导出"
     },
     {
       "id": "app",
       "path": "app",
-      "responsibility": "AppKit 窗口、输入、诊断视图和文件面板"
+      "responsibility": "AppKit 窗口、点选与键盘编辑、改挂与试装按钮、诊断视图和文件面板"
+    },
+    {
+      "id": "tests",
+      "path": "tests",
+      "responsibility": "无窗口 C17 断言，覆盖装配、编辑、碰撞、拾取与相机重置"
     }
   ],
   "workflows": [
     {
-      "id": "geometry",
-      "name": "读取网格及旋转观察",
-      "entry": "读取网格及旋转观察",
-      "success": "导入网格和样例都能写入归属缓冲区",
-      "failure": "无效 OBJ 路径拒绝",
+      "id": "assembly",
+      "name": "对齐成组与保形改挂",
+      "entry": "选中零件并改挂或解除挂接",
+      "success": "世界外形、编辑原点与轴向保持原样，组外物件不动",
+      "failure": "改挂到自身或后代被拒绝且外观不变",
       "module_ids": [
         "core",
-        "app"
+        "app",
+        "tests"
+      ]
+    },
+    {
+      "id": "editing",
+      "name": "沿当前轴移动旋转与单轴缩放",
+      "entry": "选择局部轴并编辑选中零件",
+      "success": "整支跟随，单轴缩放只改轴向投影",
+      "failure": "零或负缩放被拒绝且变换保持可逆",
+      "module_ids": [
+        "core",
+        "app",
+        "tests"
+      ]
+    },
+    {
+      "id": "trial",
+      "name": "整支试装与首次接触",
+      "entry": "沿当前轴指定带符号距离试装",
+      "success": "在首次接触处停下并报告同时接触对象，薄挡片不被穿透",
+      "failure": "出发已接触则保留原位并提示",
+      "module_ids": [
+        "core",
+        "app",
+        "tests"
       ]
     },
     {
       "id": "pixels",
-      "name": "切换渲染模式与选中物体",
-      "entry": "切换渲染模式与选中物体",
-      "success": "各模式的同点拾取一致并可导出 PPM",
+      "name": "点选、渲染模式与相机重置",
+      "entry": "点选表面并切换渲染模式或重置相机",
+      "success": "光线点选跟随实际几何，重置后仍是同一装配",
       "failure": "越界点返回空归属",
       "module_ids": [
         "core",
-        "app"
+        "app",
+        "tests"
       ]
     }
   ]

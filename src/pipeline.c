@@ -1,8 +1,10 @@
 #include "foundry.h"
 
-static void draw_object(Frame *frame,const Object *object,Camera camera,Mode mode,uint16_t id) {
+static void draw_node(Frame *frame,const Scene *scene,size_t index,Camera camera,
+                      Mode mode,uint16_t id) {
+    const Node *object=&scene->nodes[index];
     for (size_t i=0;i<object->mesh.count;i++) {
-        Triangle world=object_face(object,object->mesh.faces[i]);
+        Triangle world=node_world_face(scene,index,i);
         Vec normal=face_normal(world);
         if (dot(normal,subtract(camera.eye,world.v[0]))<=0) continue;
         Color color=mode==NORMAL ? encode_normal(normal) : shade(object->color,normal);
@@ -21,7 +23,8 @@ static void draw_object(Frame *frame,const Object *object,Camera camera,Mode mod
 
 void render(Frame *frame,const Scene *scene,Camera camera,Mode mode,uint16_t selected) {
     frame_clear(frame);
-    for (size_t i=0;i<scene->count;i++) draw_object(frame,&scene->objects[i],camera,mode,(uint16_t)(i+1));
+    for (size_t i=0;i<scene->count;i++)
+        if (scene->nodes[i].active) draw_node(frame,scene,i,camera,mode,(uint16_t)(i+1));
     if (mode==DEPTH) frame_grayscale(frame);
     highlight(frame,selected);
 }

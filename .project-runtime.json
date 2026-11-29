@@ -8,5 +8,6 @@
   ],
   "build_command": "make",
   "run_command": "make",
-  "testing": "deferred"
+  "test_command": "make test",
+  "testing": "headless_c17_assertions"
 }

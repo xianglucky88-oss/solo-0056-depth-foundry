@@ -5,14 +5,21 @@
 @public
     Scene scene;
     Frame frame;
-    float yaw, pitch, radius;
+    double yaw, pitch, radius;
     Mode mode;
-    uint16_t selection;
+    Camera camera;
+    NSInteger selection;       /* 0-based node index, -1 when nothing selected */
+    NSInteger axis;            /* 0..3 selected local axis */
 }
 @property (weak) NSTextField *status;
 - (void)refresh;
 - (void)changeMode:(NSSegmentedControl *)sender;
 - (void)resetCamera:(id)sender;
+- (void)setAxis:(NSSegmentedControl *)sender;
+- (void)reparent:(id)sender;
+- (void)detach:(id)sender;
+- (void)trialMove:(id)sender;
+- (void)notify:(NSString *)message;
 @end
 
 @interface Viewer (Files)
