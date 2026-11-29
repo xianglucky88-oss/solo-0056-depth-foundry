@@ -10,8 +10,10 @@
     uint16_t selection;
 }
 @property (weak) NSTextField *status;
+@property (weak) NSSlider *opacity_slider;
 - (void)refresh;
 - (void)changeMode:(NSSegmentedControl *)sender;
+- (void)changeOpacity:(NSSlider *)sender;
 - (void)resetCamera:(id)sender;
 @end
 

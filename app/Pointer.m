@@ -9,9 +9,14 @@
 }
 - (void)mouseDown:(NSEvent *)event {
     NSPoint point=[self convertPoint:event.locationInWindow fromView:nil];
-    selection=pick_owner(&frame,(int)floor(point.x*frame.width/self.bounds.size.width),(int)floor(point.y*frame.height/self.bounds.size.height));
+    int x=(int)floor(point.x*frame.width/self.bounds.size.width);
+    int y=(int)floor(point.y*frame.height/self.bounds.size.height);
+    bool pierce=(event.type==NSEventTypeRightMouseDown)
+        || (event.modifierFlags & NSEventModifierFlagShift);
+    selection=pierce ? pierce_owner(&frame,&scene,x,y,selection) : pick_owner(&frame,&scene,x,y);
     [self refresh];
 }
+- (void)rightMouseDown:(NSEvent *)event { [self mouseDown:event]; }
 - (void)scrollWheel:(NSEvent *)event {
     radius=fmaxf(1.4f,fminf(13,radius-event.scrollingDeltaY*.075f));
     [self refresh];

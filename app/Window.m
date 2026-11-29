@@ -12,7 +12,11 @@ NSWindow *BuildWindow(void) {
     [window.contentView addSubview:view];
     NSSegmentedControl *picker=[NSSegmentedControl segmentedControlWithLabels:@[@"Lit",@"Depth",@"Normals"] trackingMode:NSSegmentSwitchTrackingSelectOne target:view action:@selector(changeMode:)];
     picker.selectedSegment=0;
-    NSStackView *tools=[NSStackView stackViewWithViews:@[picker,Action(@"Reset camera",view,@selector(resetCamera:)),Action(@"Open OBJ",view,@selector(openMesh:)),Action(@"Save PNG",view,@selector(exportImage:)),Action(@"Save PPM",view,@selector(exportRaw:))]];
+    NSTextField *label=[NSTextField labelWithString:@"Selected object opacity"];
+    NSSlider *slider=[NSSlider sliderWithTarget:view action:@selector(changeOpacity:)];
+    slider.minValue=0; slider.maxValue=100; slider.integerValue=100; slider.enabled=NO;
+    [slider setFrame:NSMakeRect(0,0,120,22)];
+    NSStackView *tools=[NSStackView stackViewWithViews:@[picker,Action(@"Reset camera",view,@selector(resetCamera:)),Action(@"Open OBJ",view,@selector(openMesh:)),Action(@"Save PNG",view,@selector(exportImage:)),Action(@"Save PPM",view,@selector(exportRaw:)),label,slider]];
     tools.spacing=8;
     tools.frame=NSMakeRect(10,518,740,28);
     [window.contentView addSubview:tools];
@@ -20,6 +24,7 @@ NSWindow *BuildWindow(void) {
     status.frame=NSMakeRect(12,9,730,20);
     [window.contentView addSubview:status];
     view.status=status;
+    view.opacity_slider=slider;
     [view refresh];
     return window;
 }

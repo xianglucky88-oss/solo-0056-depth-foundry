@@ -15,11 +15,26 @@
 }
 - (void)refresh {
     render(&frame,&scene,orbit(yaw,pitch,radius,1.6f),mode,selection);
-    self.status.stringValue = selection ? [NSString stringWithFormat:@"Selected · %s",scene.objects[selection-1].name] : @"Drag to orbit · Scroll to zoom · Click a surface to select";
+    if (selection) {
+        const Object *object=&scene.objects[selection-1];
+        self.status.stringValue=[NSString stringWithFormat:@"Selected · %s · opacity %d%%",
+            object->name,(int)lroundf(object->opacity*100)];
+        self.opacity_slider.enabled=YES;
+        self.opacity_slider.doubleValue=object->opacity*100;
+    } else {
+        self.status.stringValue=@"Drag to orbit · Scroll to zoom · Click to select · Shift-click or right-click to pierce";
+        self.opacity_slider.enabled=NO;
+        self.opacity_slider.doubleValue=100;
+    }
     self.needsDisplay = YES;
 }
 - (void)changeMode:(NSSegmentedControl *)sender {
     mode=(Mode)sender.selectedSegment;
+    [self refresh];
+}
+- (void)changeOpacity:(NSSlider *)sender {
+    if (!selection) return;
+    scene.objects[selection-1].opacity=(float)sender.doubleValue/100.0f;
     [self refresh];
 }
 - (void)resetCamera:(id)sender {

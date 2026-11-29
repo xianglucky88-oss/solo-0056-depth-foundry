@@ -3,7 +3,7 @@
 
 bool scene_add_obj(Scene *scene,const char *path) {
     if (scene->count>=sizeof(scene->objects)/sizeof(*scene->objects)) return false;
-    Object object={.color={123,181,198},.name="Imported surface"};
+    Object object={.color={123,181,198},.opacity=1.0f,.name="Imported surface"};
     if (!mesh_obj(&object.mesh,path)) { mesh_destroy(&object.mesh); return false; }
     Vec low=object.mesh.faces[0].v[0], high=low;
     for (size_t i=0;i<object.mesh.count;i++) for (int j=0;j<3;j++) {
