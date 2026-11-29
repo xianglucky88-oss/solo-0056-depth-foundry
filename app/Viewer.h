@@ -1,5 +1,6 @@
 #import <Cocoa/Cocoa.h>
 #import "foundry.h"
+#import "overlap.h"
 
 @interface Viewer : NSView {
 @public
@@ -8,11 +9,17 @@
     float yaw, pitch, radius;
     Mode mode;
     uint16_t selection;
+    bool inspecting;
+    OverlapReport overlap;
+    bool overlap_ready;
+    size_t picked_faces[256];
+    size_t picked_count;
 }
 @property (weak) NSTextField *status;
 - (void)refresh;
 - (void)changeMode:(NSSegmentedControl *)sender;
 - (void)resetCamera:(id)sender;
+- (void)toggleOverlap:(NSButton *)sender;
 @end
 
 @interface Viewer (Files)
