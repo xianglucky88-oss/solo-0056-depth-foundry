@@ -12,7 +12,7 @@ NSWindow *BuildWindow(void) {
     [window.contentView addSubview:view];
     NSSegmentedControl *picker=[NSSegmentedControl segmentedControlWithLabels:@[@"Lit",@"Depth",@"Normals"] trackingMode:NSSegmentSwitchTrackingSelectOne target:view action:@selector(changeMode:)];
     picker.selectedSegment=0;
-    NSStackView *tools=[NSStackView stackViewWithViews:@[picker,Action(@"Reset camera",view,@selector(resetCamera:)),Action(@"Open OBJ",view,@selector(openMesh:)),Action(@"Save PNG",view,@selector(exportImage:)),Action(@"Save PPM",view,@selector(exportRaw:))]];
+    NSStackView *tools=[NSStackView stackViewWithViews:@[picker,Action(@"Reset camera",view,@selector(resetCamera:)),Action(@"Open OBJ",view,@selector(openMesh:)),Action(@"Open two-version proof",view,@selector(openComparison:)),Action(@"Save PNG",view,@selector(exportImage:)),Action(@"Save PPM",view,@selector(exportRaw:))]];
     tools.spacing=8;
     tools.frame=NSMakeRect(10,518,740,28);
     [window.contentView addSubview:tools];
