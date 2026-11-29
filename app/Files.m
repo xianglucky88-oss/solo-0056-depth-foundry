@@ -28,8 +28,10 @@
     panel.allowedContentTypes=@[[UTType typeWithFilenameExtension:@"obj"] ?: UTTypeData];
     [panel beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse response) {
         if (response!=NSModalResponseOK) return;
-        if (scene_add_obj(&self->scene,panel.URL.fileSystemRepresentation)) [self refresh];
-        else Alert(self.window,@"Could not import. Use a triangulated OBJ with at most 50,000 faces and keep the scene within eight objects.");
+        if (scene_add_obj(&self->scene,panel.URL.fileSystemRepresentation)) {
+            [self rebuildAccel];
+            [self refresh];
+        } else Alert(self.window,@"Could not import. Use a triangulated OBJ with at most 50,000 faces and keep the scene within eight objects.");
     }];
 }
 @end

@@ -1,0 +1,22 @@
+# board B: same geometry, materials swapped between the two panels
+v -1.0 0.0 0.0
+v -1.0 1.2 0.0
+v  0.0 1.2 0.0
+v  0.0 0.0 0.0
+v  0.0 1.2 0.0
+v  0.0 0.0 0.0
+v  1.0 1.2 0.0
+v  1.0 0.0 0.0
+v -2.0 0.0 2.0
+v  2.0 0.0 2.0
+v  2.0 0.0 -2.0
+v -2.0 0.0 -2.0
+usemtl solid_panel
+f 1 2 3
+f 1 3 4
+usemtl shadow_open
+f 5 7 6
+f 6 7 8
+usemtl base_stone
+f 9 10 11
+f 9 11 12
