@@ -19,9 +19,12 @@ static void draw_object(Frame *frame,const Object *object,Camera camera,Mode mod
     }
 }
 
-void render(Frame *frame,const Scene *scene,Camera camera,Mode mode,uint16_t selected) {
+void render(Frame *frame,Scene *scene,Camera camera,Mode mode,uint16_t selected,bool inspect,float crease_degrees) {
     frame_clear(frame);
     for (size_t i=0;i<scene->count;i++) draw_object(frame,&scene->objects[i],camera,mode,(uint16_t)(i+1));
     if (mode==DEPTH) frame_grayscale(frame);
     highlight(frame,selected);
+    /* 检查线最后叠加：只改颜色，不写深度与归属，因此点选仍命中原有表面。 */
+    if (inspect && selected && selected<=scene->count)
+        render_edges(frame,&scene->objects[selected-1],&scene->objects[selected-1].mesh,crease_degrees,camera);
 }

@@ -7,14 +7,16 @@
 #define OBJ_LIMIT 50000
 
 static bool read_face(char *line,const Vec *vertices,size_t count,Mesh *mesh) {
-    size_t index[3];
+    uint32_t index[3];
+    size_t position[3];
     char *token=strtok(line," \t\r\n");
     for (int i=0;i<3;i++) {
-        if (!token || !obj_index(token,count,&index[i])) return false;
+        if (!token || !obj_index(token,count,&position[i])) return false;
+        index[i]=(uint32_t)position[i];
         token=strtok(NULL," \t\r\n");
     }
     if (token || mesh->count>=OBJ_LIMIT) return false;
-    return mesh_push(mesh,(Triangle){{vertices[index[0]],vertices[index[1]],vertices[index[2]]}});
+    return mesh_index_push(mesh,(Triangle){{vertices[position[0]],vertices[position[1]],vertices[position[2]]}},index);
 }
 
 bool mesh_obj(Mesh *mesh,const char *path) {

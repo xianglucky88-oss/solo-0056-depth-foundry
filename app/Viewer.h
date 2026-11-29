@@ -8,10 +8,14 @@
     float yaw, pitch, radius;
     Mode mode;
     uint16_t selection;
+    bool inspect;
+    float crease_degrees;
 }
 @property (weak) NSTextField *status;
 - (void)refresh;
 - (void)changeMode:(NSSegmentedControl *)sender;
+- (void)toggleInspect:(NSButton *)sender;
+- (void)changeCrease:(NSSlider *)sender;
 - (void)resetCamera:(id)sender;
 @end
 
