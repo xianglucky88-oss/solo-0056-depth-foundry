@@ -1,6 +1,7 @@
 #include "foundry.h"
 
 bool mesh_floor(Mesh *mesh) {
-    Vec a={-6,0,-5},b={6,0,-5},c={6,0,5},d={-6,0,5};
-    return mesh_push(mesh,(Triangle){{a,c,b}}) && mesh_push(mesh,(Triangle){{a,d,c}});
+    const Vec v[]={{-6,0,-5},{6,0,5},{6,0,-5},{-6,0,5}};
+    const size_t index[]={0,2,1, 0,3,2};
+    return mesh_indexed(mesh,v,4,index,2) && mesh_compile(mesh);
 }
